@@ -71,7 +71,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
           </button>
 
           {/* Center Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1.5 bg-black/25 p-1 rounded-xl border border-[#7C5C38]/60">
+          <nav className="hidden lg:flex items-center gap-1 bg-black/25 p-1 rounded-xl border border-[#7C5C38]/60 shrink-0">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activePage === item.id && !selectedBuildingId;
@@ -83,13 +83,13 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
                     openBuildingDetail(null);
                     setActivePage(item.id);
                   }}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5 transition ${
                     isActive
                       ? 'bg-gradient-to-r from-[#C49A50] to-[#A67B32] text-[#221A13] shadow'
                       : 'text-[#E9D9B7]/85 hover:bg-white/10 hover:text-[#FFF8E7]'
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
                   <span>{lang === 'zh' ? item.zh : item.en}</span>
                 </button>
               );
@@ -142,9 +142,9 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
               type="button"
               onClick={() => setShowDirector(true)}
               title={lang === 'zh' ? '路演导演台 & 存档' : 'Demo Director & Save'}
-              className="px-2.5 py-2 rounded-lg bg-[#8C3333] hover:brightness-110 text-[#FFF8E7] border border-[#E9B85D]/70 text-xs font-bold flex items-center gap-1 shadow"
+              className="px-2.5 py-2 rounded-lg bg-[#8C3333] hover:brightness-110 text-[#FFF8E7] border border-[#E9B85D]/70 text-xs font-bold whitespace-nowrap shrink-0 flex items-center gap-1 shadow"
             >
-              <Clapperboard className="w-3.5 h-3.5 text-[#E9B85D]" />
+              <Clapperboard className="w-3.5 h-3.5 text-[#E9B85D] shrink-0" />
               <span className="hidden md:inline">
                 {lang === 'zh' ? '路演台' : 'Demo'}
               </span>
@@ -155,9 +155,9 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
               type="button"
               onClick={() => setLanguage(lang === 'zh' ? 'en' : 'zh')}
               title="切换语言 / Switch Language"
-              className="px-2.5 py-2 rounded-lg bg-[#3D2E21] hover:bg-[#4E3B2B] border border-[#8B6B43] text-xs font-bold text-[#E9D9B7] flex items-center gap-1"
+              className="px-2.5 py-2 rounded-lg bg-[#3D2E21] hover:bg-[#4E3B2B] border border-[#8B6B43] text-xs font-bold whitespace-nowrap shrink-0 text-[#E9D9B7] flex items-center gap-1"
             >
-              <Languages className="w-3.5 h-3.5 text-[#E9B85D]" />
+              <Languages className="w-3.5 h-3.5 text-[#E9B85D] shrink-0" />
               <span>{lang === 'zh' ? 'EN' : '中'}</span>
             </button>
           </div>

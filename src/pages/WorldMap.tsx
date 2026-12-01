@@ -42,10 +42,11 @@ export const WorldMap: React.FC = () => {
   const getFitZoom = () => {
     if (typeof window === 'undefined') return 1;
     const vw = window.innerWidth - 48;
-    if (vw < 1280) {
-      return Math.max(0.68, Number((vw / 1300).toFixed(2)));
-    }
-    return 1;
+    const vh = window.innerHeight - 132;
+    const fitW = vw / 1290;
+    const fitH = vh / 770;
+    const fit = Math.min(1, fitW, fitH);
+    return Math.max(0.66, Number(fit.toFixed(2)));
   };
 
   const [zoom, setZoom] = useState<number>(getFitZoom);
@@ -493,9 +494,9 @@ export const WorldMap: React.FC = () => {
         </div>
       </div>
 
-      {/* ================= BUILDING PREVIEW CARD DRAWER ================= */}
+      {/* ================= BUILDING PREVIEW MODAL OVERLAY ================= */}
       <AnimatePresence>
-        {previewBuilding && (() => {
+        {previewBuilding && !activeDiscoverQuestId && (() => {
           const bp = buildingProgress[previewBuilding.id];
           const stage = bp?.currentStage ?? 0;
           const stageMeta = STAGE_BADGES[stage];
@@ -505,92 +506,105 @@ export const WorldMap: React.FC = () => {
 
           return (
             <motion.div
-              key={previewBuilding.id}
-              initial={{ opacity: 0, y: 28, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 20, scale: 0.96 }}
+              key={`overlay-${previewBuilding.id}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setPreviewBuilding(null)}
               onPointerDown={(e) => e.stopPropagation()}
-              className="absolute right-4 bottom-4 left-4 sm:left-auto sm:w-[410px] z-40 parchment-panel ornate-border rounded-xl p-5 text-[#493729]"
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-[2px]"
             >
-              <button
-                type="button"
-                onClick={() => setPreviewBuilding(null)}
-                className="absolute top-3 right-3 w-7 h-7 rounded-full bg-[#D8C299] hover:bg-[#C7AC7C] flex items-center justify-center text-sm font-bold"
+              <motion.div
+                initial={{ opacity: 0, y: 18, scale: 0.94 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 12, scale: 0.95 }}
+                onClick={(e) => e.stopPropagation()}
+                className="w-full max-w-[440px] parchment-panel ornate-border rounded-2xl p-6 text-[#493729] relative shadow-2xl"
               >
-                ✕
-              </button>
-
-              <div className="flex items-center gap-4">
-                <div className="w-24 h-24 shrink-0 rounded-lg bg-[#DFCCA4] border border-[#9A7B4F]/60 flex items-center justify-center">
-                  <BuildingArtwork
-                    archetype={previewBuilding.archetype}
-                    stage={stage}
-                    size={92}
-                    bannerColor={playerCollege.bannerColor}
-                  />
-                </div>
-                <div className="min-w-0 pr-4">
-                  <span className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded mb-1 ${stageMeta.cls}`}>
-                    {lang === 'zh' ? stageMeta.zh : stageMeta.en}
-                  </span>
-                  <h3 className="font-display font-bold text-lg leading-snug text-[#2C2017]">
-                    {lang === 'zh' ? previewBuilding.nameZh : previewBuilding.name}
-                  </h3>
-                  <p className="text-xs text-[#6E5A49] font-medium">
-                    📍 {lang === 'zh' ? previewBuilding.campusRealName.zh : previewBuilding.campusRealName.en}
-                  </p>
-                </div>
-              </div>
-
-              <p className="mt-3 text-xs leading-relaxed text-[#493729]/90">
-                {stage === 0
-                  ? lang === 'zh'
-                    ? '浓重迷雾笼罩着这座校园地标。点击下方「开始探索」完成一道校园识别问答，即可驱散迷雾、揭晓它的真容与校史故事！'
-                    : 'Mist shrouds this landmark. Click "Start Discovery" below to answer a quick campus riddle and dispel the fog!'
-                  : lang === 'zh'
-                  ? previewBuilding.description
-                  : previewBuilding.descriptionEn}
-              </p>
-
-              {/* Stage Progress Bar */}
-              <div className="mt-3 pt-2.5 border-t border-[#9A7B4F]/35 flex items-center justify-between text-[11px] text-[#6E5A49]">
-                <span>
-                  {lang === 'zh' ? '体验任务' : 'Experiences'}:{' '}
-                  <strong className="text-[#493729]">
-                    {bp?.completedExperienceCount || 0}/{previewBuilding.growthRequirements.experienceRequired}
-                  </strong>
-                </span>
-                <span>
-                  {lang === 'zh' ? '秘密/共建' : 'Secrets/Guides'}:{' '}
-                  <strong className="text-[#493729]">
-                    {(bp?.completedSecretCount || 0) + (bp?.completedCommunityCount || 0)}/
-                    {previewBuilding.growthRequirements.secretRequired}
-                  </strong>
-                </span>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="mt-4 flex gap-2.5">
-                {stage === 0 && discoverQuest ? (
-                  <button
-                    type="button"
-                    onClick={() => setActiveDiscoverQuestId(discoverQuest.id)}
-                    className="flex-1 py-2.5 px-4 rounded-lg bg-gradient-to-r from-[#8C3333] to-[#6E2323] hover:brightness-110 text-[#FFF8E7] font-bold text-xs shadow-md flex items-center justify-center gap-1.5 transition"
-                  >
-                    <Sparkles className="w-4 h-4 text-[#E9B85D]" />
-                    {lang === 'zh' ? '开始探索 · Start Discovery' : 'Start Discovery (+30 EXP)'}
-                  </button>
-                ) : null}
-
                 <button
                   type="button"
-                  onClick={() => openBuildingDetail(previewBuilding.id)}
-                  className="flex-1 py-2.5 px-4 rounded-lg bg-[#493729] hover:bg-[#36281D] text-[#F3E6C8] font-bold text-xs shadow-md flex items-center justify-center gap-1 transition"
+                  onClick={() => setPreviewBuilding(null)}
+                  className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-[#D8C299] hover:bg-[#C7AC7C] flex items-center justify-center text-sm font-bold transition"
                 >
-                  <span>{lang === 'zh' ? '进入建筑详情' : 'Location Detail'}</span>
-                  <ChevronRight className="w-4 h-4" />
+                  ✕
                 </button>
-              </div>
+
+                <div className="flex items-center gap-4">
+                  <div className="w-24 h-24 shrink-0 rounded-xl bg-[#DFCCA4] border border-[#9A7B4F]/60 flex items-center justify-center">
+                    <BuildingArtwork
+                      archetype={previewBuilding.archetype}
+                      stage={stage}
+                      size={94}
+                      bannerColor={playerCollege.bannerColor}
+                    />
+                  </div>
+                  <div className="min-w-0 pr-6">
+                    <span className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded mb-1 ${stageMeta.cls}`}>
+                      {lang === 'zh' ? stageMeta.zh : stageMeta.en}
+                    </span>
+                    <h3 className="font-display font-bold text-xl leading-snug text-[#2C2017]">
+                      {lang === 'zh' ? previewBuilding.nameZh : previewBuilding.name}
+                    </h3>
+                    <p className="text-xs text-[#6E5A49] font-medium mt-0.5">
+                      📍 {lang === 'zh' ? previewBuilding.campusRealName.zh : previewBuilding.campusRealName.en}
+                    </p>
+                  </div>
+                </div>
+
+                <p className="mt-3.5 text-xs sm:text-sm leading-relaxed text-[#493729]/90">
+                  {stage === 0
+                    ? lang === 'zh'
+                      ? '浓重迷雾笼罩着这座校园地标。点击下方「开始探索」完成一道校园识别问答，即可驱散迷雾、揭晓它的真容与校史故事！'
+                      : 'Mist shrouds this landmark. Click "Start Discovery" below to answer a quick campus riddle and dispel the fog!'
+                    : lang === 'zh'
+                    ? previewBuilding.description
+                    : previewBuilding.descriptionEn}
+                </p>
+
+                {/* Stage Progress Bar */}
+                <div className="mt-3.5 pt-2.5 border-t border-[#9A7B4F]/35 flex items-center justify-between text-xs text-[#6E5A49]">
+                  <span>
+                    {lang === 'zh' ? '体验任务' : 'Experiences'}:{' '}
+                    <strong className="text-[#493729]">
+                      {bp?.completedExperienceCount || 0}/{previewBuilding.growthRequirements.experienceRequired}
+                    </strong>
+                  </span>
+                  <span>
+                    {lang === 'zh' ? '秘密/共建' : 'Secrets/Guides'}:{' '}
+                    <strong className="text-[#493729]">
+                      {(bp?.completedSecretCount || 0) + (bp?.completedCommunityCount || 0)}/
+                      {buildingProgress[previewBuilding.id] ? previewBuilding.growthRequirements.secretRequired : 1}
+                    </strong>
+                  </span>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="mt-4 flex gap-2.5">
+                  {stage === 0 && discoverQuest ? (
+                    <button
+                      type="button"
+                      onClick={() => setActiveDiscoverQuestId(discoverQuest.id)}
+                      className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#8C3333] to-[#6E2323] hover:brightness-110 text-[#FFF8E7] font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-1.5 transition"
+                    >
+                      <Sparkles className="w-4 h-4 text-[#E9B85D]" />
+                      {lang === 'zh' ? '开始探索 · Start Discovery' : 'Start Discovery (+30 EXP)'}
+                    </button>
+                  ) : null}
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const targetId = previewBuilding.id;
+                      setPreviewBuilding(null);
+                      openBuildingDetail(targetId);
+                    }}
+                    className="flex-1 py-2.5 px-4 rounded-xl bg-[#493729] hover:bg-[#36281D] text-[#F3E6C8] font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-1 transition"
+                  >
+                    <span>{lang === 'zh' ? '进入建筑详情' : 'Location Detail'}</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </motion.div>
             </motion.div>
           );
         })()}

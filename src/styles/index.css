@@ -29,45 +29,47 @@
   }
 }
 
-.parchment-panel {
-  background:
-    radial-gradient(circle at 20% 20%, rgba(255, 250, 235, 0.55), transparent 55%),
-    radial-gradient(circle at 80% 85%, rgba(185, 155, 107, 0.38), transparent 50%),
-    linear-gradient(145deg, #F3E6C8 0%, #E9D9B7 55%, #DEC89E 100%);
-  border: 2px solid #9A7B4F;
-  box-shadow:
-    0 10px 30px -5px rgba(28, 22, 16, 0.45),
-    inset 0 0 28px rgba(154, 123, 79, 0.25),
-    inset 0 1px 0 rgba(255, 250, 235, 0.7);
-}
+@layer components {
+  .parchment-panel {
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255, 250, 235, 0.55), transparent 55%),
+      radial-gradient(circle at 80% 85%, rgba(185, 155, 107, 0.38), transparent 50%),
+      linear-gradient(145deg, #F3E6C8 0%, #E9D9B7 55%, #DEC89E 100%);
+    border: 2px solid #9A7B4F;
+    box-shadow:
+      0 10px 30px -5px rgba(28, 22, 16, 0.45),
+      inset 0 0 28px rgba(154, 123, 79, 0.25),
+      inset 0 1px 0 rgba(255, 250, 235, 0.7);
+  }
 
-.wood-board {
-  background:
-    repeating-linear-gradient(
-      90deg,
-      rgba(44, 32, 23, 0.06) 0px,
-      rgba(44, 32, 23, 0.06) 2px,
-      transparent 2px,
-      transparent 16px
-    ),
-    linear-gradient(180deg, #4A3626 0%, #38281C 50%, #2C1F15 100%);
-  border: 3px solid #7C5C38;
-  box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(233, 184, 93, 0.3),
-    inset 0 -3px 10px rgba(0, 0, 0, 0.5);
-}
+  .wood-board {
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(44, 32, 23, 0.06) 0px,
+        rgba(44, 32, 23, 0.06) 2px,
+        transparent 2px,
+        transparent 16px
+      ),
+      linear-gradient(180deg, #4A3626 0%, #38281C 50%, #2C1F15 100%);
+    border: 3px solid #7C5C38;
+    box-shadow:
+      0 16px 40px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(233, 184, 93, 0.3),
+      inset 0 -3px 10px rgba(0, 0, 0, 0.5);
+  }
 
-.ornate-border {
-  position: relative;
-}
-.ornate-border::before {
-  content: '';
-  position: absolute;
-  inset: 4px;
-  border: 1px solid rgba(154, 123, 79, 0.45);
-  pointer-events: none;
-  border-radius: inherit;
+  .ornate-border {
+    position: relative;
+  }
+  .ornate-border::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(154, 123, 79, 0.45);
+    pointer-events: none;
+    border-radius: inherit;
+  }
 }
 
 @keyframes floatSlow {
