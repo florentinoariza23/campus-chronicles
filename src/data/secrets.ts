@@ -1,0 +1,208 @@
+import { CampusSecret } from '../types';
+
+export const INITIAL_SECRETS: CampusSecret[] = [
+  {
+    id: 'sec-lib-quiet',
+    buildingId: 'grand-library',
+    title: '五楼北窗：山色伴读静音席',
+    titleEn: '5F North Window: Mountain-View Carrels',
+    clue: '越往高处走，翻书声越轻；北侧长窗之外便是青翠山林。',
+    clueEn: 'Ascend to the upper tiers where rustling pages meet tranquil green hills outside north windows.',
+    description:
+      '大图五楼与六楼靠山侧的独立阅览席不仅极其安静，视觉疲劳时抬头就能看到满眼绿意，插座配备也很充足，是期末周黄金席位。',
+    descriptionEn:
+      'Solo desks along the 5th–6th floor north windows pair serene silence with soothing hillside greenery and reliable power outlets.',
+    submittedBy: '学勤老学长 · Leo',
+    category: 'study',
+    likes: 128,
+    isVerified: true,
+    createdAt: '2026-10-12T09:30:00Z',
+  },
+  {
+    id: 'sec-lib-terrace',
+    buildingId: 'grand-library',
+    title: '馆内检索暗号：善用跨层研讨预约',
+    titleEn: 'Collaborative Pod Etiquette',
+    clue: '团队讨论无需压低嗓音耳语，只需提前锁定专属玻璃房。',
+    clueEn: 'Group projects thrive best when booked inside dedicated glass discussion rooms.',
+    description:
+      '小组赶 Due 需要白板与投屏时，提前预约低楼层研讨间比在走廊站着讨论舒服十倍，记得准时签到激活使用权！',
+    descriptionEn:
+      'Booking lower-floor discussion rooms gives your team whiteboards and screens — remember to check in on time!',
+    submittedBy: '逸夫图书志工 · Mia',
+    category: 'facility',
+    likes: 84,
+    isVerified: true,
+    createdAt: '2026-10-18T14:20:00Z',
+  },
+  {
+    id: 'sec-ave-echo',
+    buildingId: 'million-avenue',
+    title: '百万大道的逆光毕业大片机位',
+    titleEn: 'Golden-Hour Colonnade Framing',
+    clue: '当夕阳恰好落在大图正后方，石柱长廊会变成天然取景框。',
+    clueEn: 'When the setting sun aligns behind the Library, stone pillars form a cinematic frame.',
+    description:
+      '晴天 17:30 左右站在百万大道东侧往图书馆方向拍，暖金色夕阳穿过两侧廊柱，不管是社团合照还是日常留念都自带史诗滤镜。',
+    descriptionEn:
+      'Around 17:30 on clear days, facing west toward the Library frames warm golden sunbeams between the grand colonnades.',
+    submittedBy: '思廷摄影社 · Kiki',
+    category: 'scenery',
+    likes: 156,
+    isVerified: true,
+    createdAt: '2026-11-02T17:40:00Z',
+  },
+  {
+    id: 'sec-cloister-bridge',
+    buildingId: 'academic-cloisters',
+    title: '暴雨天“零湿鞋”二楼连廊秘径',
+    titleEn: 'Monsoon-Proof 2F Skybridge Route',
+    clue: '别在一楼露天广场淋雨狂奔，先上二楼再横穿！',
+    clueEn: 'Never sprint across drenched ground plazas — head up to Level 2 first!',
+    description:
+      '深圳台风或暴雨季最实用的生存技巧：进入任意一栋 TA–TD 教学楼后直上二楼连廊层，即可全程有顶棚遮蔽通达各教学楼。',
+    descriptionEn:
+      'In sudden Shenzhen rainstorms, go straight to Level 2 of any TA–TD building to cross the entire academic complex completely dry.',
+    submittedBy: '祥波引路人 · Ethan',
+    category: 'facility',
+    likes: 203,
+    isVerified: true,
+    createdAt: '2026-09-25T11:15:00Z',
+  },
+  {
+    id: 'sec-tavern-offpeak',
+    buildingId: 'pandora-tavern',
+    title: '避开 12:00 洪峰的黄金干饭法则',
+    titleEn: 'The 11:35 Off-Peak Feast Rule',
+    clue: '早到二十分钟或晚到半小时，热汤不用排长龙。',
+    clueEn: 'Twenty minutes early or thirty minutes past noon spares you the longest queues.',
+    description:
+      '上午没满课时 11:30 前抵达潘多拉，或者 12:40 之后错峰前往，不仅座位宽裕，刚出锅的烧腊和现煮汤粉口感也最佳。',
+    descriptionEn:
+      'Arriving before 11:35 or after 12:40 lets you skip peak-hour lines and enjoy freshly prepared dishes with plenty of seating.',
+    submittedBy: '干饭骑士团 · Chloe',
+    category: 'food',
+    likes: 119,
+    isVerified: true,
+    createdAt: '2026-10-29T12:50:00Z',
+  },
+  {
+    id: 'sec-lake-swan',
+    buildingId: 'fairy-lake',
+    title: '神仙湖晨雾与水鸟偶遇时刻',
+    titleEn: 'Morning Mist & Lakeside Swans',
+    clue: '早八之前的水栈道，藏着整座校园最静谧的呼吸。',
+    clueEn: 'Before 8 AM lectures begin, the wooden boardwalk breathes in tranquil mist.',
+    description:
+      '清晨 7:30 经过神仙湖木栈道，湖面常飘着薄雾，黑天鹅与白鹭会在浅水区悠闲游弋。静静拍照留念就好，切记不要投喂人类食物哦！',
+    descriptionEn:
+      'Around 7:30 AM, soft mist hovers above Fairy Lake as swans and egrets glide nearby. Admire quietly without feeding!',
+    submittedBy: '道扬自然观察员 · Lin',
+    category: 'scenery',
+    likes: 142,
+    isVerified: true,
+    createdAt: '2026-11-08T07:45:00Z',
+  },
+  {
+    id: 'sec-castle-pantry',
+    buildingId: 'collegiate-citadel',
+    title: '书院公共厨房的深夜治愈食堂',
+    titleEn: 'Midnight Warmth in the College Pantry',
+    clue: '赶完 Due 的夜晚，一碗自己煮的热面胜过山珍海味。',
+    clueEn: 'After finishing a midnight deadline, a warm bowl cooked with friends heals all fatigue.',
+    description:
+      '各书院楼层的公共茶水间/小厨房是拉近邻里距离的神器，和舍友一起煮汤圆或冲热可可后，记得随手清洁台面留给下一位夜归人。',
+    descriptionEn:
+      'College pantries spark spontaneous late-night friendships over hot cocoa and noodles — always leave the counter sparkling clean!',
+    submittedBy: '厚含夜猫子 · Zoe',
+    category: 'history',
+    likes: 97,
+    isVerified: true,
+    createdAt: '2026-11-14T23:10:00Z',
+  },
+  {
+    id: 'sec-hall-rehearsal',
+    buildingId: 'liwen-hall',
+    title: '晚风里的排练乐声彩蛋',
+    titleEn: 'Twilight Rehearsal Echoes',
+    clue: '路过活动中心外廊，不妨放慢脚步听一段免费现场。',
+    clueEn: 'Slow your pace outside the activity center at dusk to catch live rehearsal harmonies.',
+    description:
+      '每逢迎新晚会或音乐会前夕，傍晚路过礼文堂与学生活动中心周边，常能听到管弦乐、合唱或乐队排练，氛围感拉满。',
+    descriptionEn:
+      'Ahead of seasonal galas, evening passersby near Liwen Hall and the Activity Center are treated to warm live rehearsal melodies.',
+    submittedBy: '永平书院吟游者 · Jay',
+    category: 'history',
+    likes: 76,
+    isVerified: true,
+    createdAt: '2026-11-19T20:05:00Z',
+  },
+  {
+    id: 'sec-music-organ',
+    buildingId: 'music-conservatory',
+    title: '校巴 4 号线直达的中园宝藏：育人楼音乐食堂与赏乐厅',
+    titleEn: 'Shuttle Line 4 Gem: Yuren Music Canteen & Concert Hall',
+    clue: '乘穿梭校巴在中园音乐学院站下车，不仅能听琴，还能错峰吃大餐！',
+    clueEn: 'Hop off the campus shuttle at Middle Campus School of Music for melodies and hidden dining!',
+    description:
+      '中园音乐学院育人楼一楼食堂自带音乐主题装潢，小碗菜、铁板扒档和潮味粉面出品很稳；饭后还能在第八书院天井穿廊与赏乐楼周边散步听琴声。',
+    descriptionEn:
+      'Yuren Building 1F Canteen at the School of Music offers great sizzling plates and noodles in a musical setting, right beside Eighth College’s Lingnan courtyards.',
+    submittedBy: '永平书院乐迷 · Jay',
+    category: 'food',
+    likes: 164,
+    isVerified: true,
+    createdAt: '2026-11-22T18:20:00Z',
+  },
+  {
+    id: 'sec-arena-breeze',
+    buildingId: 'sports-arena',
+    title: '运动后看山风晚霞的恢复角落',
+    titleEn: 'Post-Workout Breeze Terrace',
+    clue: '挥汗之后走出场馆外廊，山谷晚风是最好的降温剂。',
+    clueEn: 'Step onto the outer plaza after training to let mountain breezes cool you down.',
+    description:
+      '下午四五点打完球走出体育馆，正好赶上西边山峦染上橘粉色霞光，在场外台阶做拉伸放松身心极度舒适。',
+    descriptionEn:
+      'Finishing a 4–5 PM workout lets you stretch outdoors right as pink-gold twilight settles over the western hills.',
+    submittedBy: '羽球社骑士 · Ryan',
+    category: 'facility',
+    likes: 68,
+    isVerified: true,
+    createdAt: '2026-11-21T17:30:00Z',
+  },
+  {
+    id: 'sec-spire-whiteboard',
+    buildingId: 'chengdao-spire',
+    title: 'Vibe Coding 通宵前的白板摄影习惯',
+    titleEn: 'Save Every Whiteboard Breakthrough',
+    clue: '擦掉白板之前拍一张照，未来回头看都是传奇起点。',
+    clueEn: 'Snap your team’s whiteboard architecture before erasing — legends begin as sketches.',
+    description:
+      '在诚道楼或涂辉龙楼研讨间推演完架构图后，一定先拍下满墙白板合影再擦干净归位，毕业整理相册时这会是最珍贵的青春勋章。',
+    descriptionEn:
+      'Always photograph your group’s messy whiteboard diagrams before wiping clean — those snapshots become priceless graduation memories.',
+    submittedBy: '求索极客 · Alex',
+    category: 'study',
+    likes: 112,
+    isVerified: true,
+    createdAt: '2026-11-26T21:40:00Z',
+  },
+  {
+    id: 'sec-sunset-goldenhour',
+    buildingId: 'sunset-pavilion',
+    title: '秋冬晴日 17:20：尼龙紫金晚霞时刻',
+    titleEn: '17:20 Autumn-Winter Violet-Gold Dusk',
+    clue: '十一月至次年一月的晴朗傍晚，天空会调出最浓郁的紫金色。',
+    clueEn: 'Clear November–January evenings paint the sky in surreal violet and molten gold.',
+    description:
+      '深圳秋冬季空气通透度极高，17:15–17:45 沿着上下园高处山脊步道西望，能同时把神仙湖波光、下园灯火初上与漫天霞光收入眼底。',
+    descriptionEn:
+      'Crisp Shenzhen autumn/winter skies around 17:20 offer a breathtaking panorama of Fairy Lake, twinkling campus lights, and fiery dusk.',
+    submittedBy: '追日守望者 · Iris',
+    category: 'scenery',
+    likes: 245,
+    isVerified: true,
+    createdAt: '2026-11-28T17:35:00Z',
+  },
+];

@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: Georgia, Cambria, "Noto Serif SC", "Songti SC", STSong, SimSun, serif;
+    background-color: #282B29;
+    color: #493729;
+    overflow-x: hidden;
+  }
+
+  /* Custom Medieval Parchment Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #D8C39A;
+    border-left: 1px solid rgba(73, 55, 41, 0.18);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #9A7B4F;
+    border-radius: 4px;
+    border: 1px solid #E9D9B7;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #7A5E38;
+  }
+}
+
+.parchment-panel {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 250, 235, 0.55), transparent 55%),
+    radial-gradient(circle at 80% 85%, rgba(185, 155, 107, 0.38), transparent 50%),
+    linear-gradient(145deg, #F3E6C8 0%, #E9D9B7 55%, #DEC89E 100%);
+  border: 2px solid #9A7B4F;
+  box-shadow:
+    0 10px 30px -5px rgba(28, 22, 16, 0.45),
+    inset 0 0 28px rgba(154, 123, 79, 0.25),
+    inset 0 1px 0 rgba(255, 250, 235, 0.7);
+}
+
+.wood-board {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(44, 32, 23, 0.06) 0px,
+      rgba(44, 32, 23, 0.06) 2px,
+      transparent 2px,
+      transparent 16px
+    ),
+    linear-gradient(180deg, #4A3626 0%, #38281C 50%, #2C1F15 100%);
+  border: 3px solid #7C5C38;
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(233, 184, 93, 0.3),
+    inset 0 -3px 10px rgba(0, 0, 0, 0.5);
+}
+
+.ornate-border {
+  position: relative;
+}
+.ornate-border::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(154, 123, 79, 0.45);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes fogDrift {
+  0%, 100% { transform: translateX(0px) translateY(0px) scale(1); opacity: 0.85; }
+  50% { transform: translateX(10px) translateY(-4px) scale(1.03); opacity: 0.72; }
+}
+
+@keyframes lanternGlow {
+  0%, 100% { opacity: 0.78; filter: drop-shadow(0 0 4px #E9B85D); }
+  50% { opacity: 1; filter: drop-shadow(0 0 9px #E9B85D); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+.animate-fog-drift {
+  animation: fogDrift 9s ease-in-out infinite;
+}
+
+.animate-lantern {
+  animation: lanternGlow 3s ease-in-out infinite;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
