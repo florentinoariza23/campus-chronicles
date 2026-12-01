@@ -42,11 +42,11 @@ export const WorldMap: React.FC = () => {
   const getFitZoom = () => {
     if (typeof window === 'undefined') return 1;
     const vw = window.innerWidth - 48;
-    const vh = window.innerHeight - 132;
+    const vh = window.innerHeight - 165;
     const fitW = vw / 1290;
     const fitH = vh / 770;
     const fit = Math.min(1, fitW, fitH);
-    return Math.max(0.66, Number(fit.toFixed(2)));
+    return Math.max(0.64, Number(fit.toFixed(2)));
   };
 
   const [zoom, setZoom] = useState<number>(getFitZoom);
@@ -117,7 +117,7 @@ export const WorldMap: React.FC = () => {
   const dailyQuests = QUESTS.filter((q) => q.category === 'daily');
 
   return (
-    <div className="relative w-full h-[calc(100vh-7.5rem)] min-h-[560px] overflow-hidden rounded-xl border-2 border-[#7C5C38] bg-[#231F1B] shadow-2xl select-none">
+    <div className="relative w-full h-[calc(100vh-9.5rem)] min-h-[520px] overflow-hidden rounded-xl border-2 border-[#7C5C38] bg-[#231F1B] shadow-2xl select-none">
       {/* Interactive Pannable & Zoomable Parchment Canvas */}
       <div
         onPointerDown={handlePointerDown}

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Compass, Sparkles, Wand2 } from 'lucide-react';
 import { AVATAR_OPTIONS, COLLEGES } from '../../data/colleges';
 import { useGame } from '../../context/GameContext';
+import { CompetitionAttribution } from '../common/CompetitionAttribution';
 
 export const OnboardingModal: React.FC = () => {
   const { createPlayer, applyDemoPreset, lang, setLanguage } = useGame();
@@ -63,6 +64,8 @@ export const OnboardingModal: React.FC = () => {
                 “Every Place Has a Story. Every Explorer Leaves a Mark.”
               </p>
             </div>
+
+            <CompetitionAttribution variant="banner" />
 
             <div className="p-4 rounded-xl bg-[#EFE1C2] border border-[#B99B6B] text-left space-y-2.5 text-xs sm:text-sm leading-relaxed text-[#493729]">
               <p>

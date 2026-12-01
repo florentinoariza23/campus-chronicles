@@ -4,6 +4,7 @@ import {
   Clapperboard,
   Compass,
   Flag,
+  Info,
   Languages,
   Map,
   Scroll,
@@ -12,6 +13,7 @@ import {
 import { COLLEGES } from '../../data/colleges';
 import { ActivePage, useGame } from '../../context/GameContext';
 import { calculateExpToNextLevel } from '../../services/levelService';
+import { CompetitionAttribution } from '../common/CompetitionAttribution';
 import { DirectorModal } from './DirectorModal';
 
 export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -41,6 +43,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
     { id: 'achievements', zh: '成就圣殿', en: 'Achievements', icon: Award },
     { id: 'guild', zh: '书院大厅', en: 'Guild Hall', icon: Flag },
     { id: 'chronicle', zh: '我的编年史', en: 'My Chronicle', icon: ScrollText },
+    { id: 'about', zh: '关于', en: 'About', icon: Info },
   ];
 
   return (
@@ -165,9 +168,14 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
       </header>
 
       {/* MAIN VIEWPORT */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 pb-20 lg:pb-6">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-3 pb-16 lg:pb-3">
         {children}
       </main>
+
+      {/* UNIFIED COMPETITION ATTRIBUTION FOOTER */}
+      <footer className="no-print pb-12 lg:pb-0">
+        <CompetitionAttribution variant="compact" />
+      </footer>
 
       {/* MOBILE / TABLET BOTTOM NAVIGATION */}
       <nav className="no-print lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#221A13] border-t-2 border-[#8B6B43] px-2 py-1.5 flex items-center justify-around">

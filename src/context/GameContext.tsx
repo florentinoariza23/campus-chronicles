@@ -40,7 +40,7 @@ import {
   saveSettings,
 } from '../services/storageService';
 
-export type ActivePage = 'map' | 'quests' | 'achievements' | 'guild' | 'chronicle';
+export type ActivePage = 'map' | 'quests' | 'achievements' | 'guild' | 'chronicle' | 'about';
 
 interface GameContextValue {
   player: Player | null;

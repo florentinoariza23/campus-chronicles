@@ -9,6 +9,7 @@ import { QuestBoard } from './pages/QuestBoard';
 import { AchievementHall } from './pages/AchievementHall';
 import { GuildHall } from './pages/GuildHall';
 import { MyChronicle } from './pages/MyChronicle';
+import { AboutPage } from './pages/AboutPage';
 
 const GameScreenRouter: React.FC = () => {
   const { player, activePage, selectedBuildingId } = useGame();
@@ -27,6 +28,8 @@ const GameScreenRouter: React.FC = () => {
           <AchievementHall />
         ) : activePage === 'guild' ? (
           <GuildHall />
+        ) : activePage === 'about' ? (
+          <AboutPage />
         ) : (
           <MyChronicle />
         )}

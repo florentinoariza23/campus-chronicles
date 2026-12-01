@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bilingual README｜双语项目说明 — Campus Chronicles 尼龙纪事</title>
+    <style>
+      :root {
+        --parchment-light: #f6eed9;
+        --parchment: #e9d9b7;
+        --parchment-dark: #d7c094;
+        --ink: #3c2c20;
+        --ink-muted: #695443;
+        --gold: #c49a50;
+        --gold-bright: #fce08b;
+        --crimson: #8c3333;
+        --forest: #466341;
+        --night: #221b15;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #241f1b;
+        color: var(--ink);
+        font-family: Georgia, Cambria, "Noto Serif SC", "Songti SC", STSong, SimSun, serif;
+        line-height: 1.7;
+      }
+      .top-bar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: linear-gradient(90deg, #1e1610, #312318, #1e1610);
+        border-bottom: 2px solid #8b6b43;
+        padding: 12px 20px;
+        color: #fff8e7;
+      }
+      .top-bar-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-weight: bold;
+        font-size: 16px;
+        letter-spacing: 0.5px;
+      }
+      .brand span {
+        color: var(--gold-bright);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: bold;
+        cursor: pointer;
+        border: 1px solid var(--gold);
+        transition: filter 0.2s;
+      }
+      .btn:hover {
+        filter: brightness(1.1);
+      }
+      .btn-primary {
+        background: linear-gradient(90deg, #8c3333, #6b2222);
+        color: #fff8e7;
+      }
+      .btn-secondary {
+        background: #3d2e21;
+        color: #f3e6c8;
+      }
+      .container {
+        max-width: 1080px;
+        margin: 28px auto 60px;
+        padding: 0 16px;
+      }
+      /* Official Attribution Plaque at Very Top */
+      .attribution-card {
+        background: linear-gradient(135deg, #2b1f16 0%, #3a2a1d 50%, #261b13 100%);
+        border: 2px solid var(--gold);
+        border-radius: 16px;
+        padding: 24px 28px;
+        color: #fff8e7;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+        margin-bottom: 24px;
+      }
+      .attr-badge {
+        text-align: center;
+        font-size: 12px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        color: var(--gold-bright);
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+      .attr-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+      }
+      .attr-box {
+        background: rgba(0, 0, 0, 0.28);
+        border: 1px solid rgba(196, 154, 80, 0.45);
+        border-radius: 12px;
+        padding: 16px 18px;
+      }
+      .attr-title {
+        font-size: 18px;
+        font-weight: bold;
+        color: var(--gold-bright);
+        margin-bottom: 6px;
+      }
+      .attr-line {
+        font-size: 14px;
+        color: #f3e6c8;
+        line-height: 1.55;
+      }
+      /* Main Parchment Document */
+      .doc-sheet {
+        background:
+          radial-gradient(circle at 15% 15%, rgba(255, 252, 242, 0.6), transparent 55%),
+          linear-gradient(160deg, #f6ebd1 0%, #e9d9b7 55%, #dfc99c 100%);
+        border: 2px solid #9a7b4f;
+        border-radius: 18px;
+        padding: 32px 28px;
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 30px;
+        color: #261b12;
+      }
+      .tagline {
+        font-style: italic;
+        color: #7a5833;
+        font-size: 15px;
+        margin-bottom: 22px;
+      }
+      .meta-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 26px;
+      }
+      .pill {
+        padding: 4px 11px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: bold;
+        background: rgba(73, 55, 41, 0.1);
+        border: 1px solid rgba(154, 123, 79, 0.6);
+        color: #493729;
+      }
+      .section {
+        border-top: 1px solid rgba(154, 123, 79, 0.45);
+        padding-top: 24px;
+        margin-top: 24px;
+      }
+      .section-title {
+        font-size: 20px;
+        font-weight: bold;
+        color: #2c2017;
+        margin: 0 0 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .bilingual-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 18px;
+      }
+      .lang-card {
+        background: rgba(255, 249, 235, 0.65);
+        border: 1px solid #c3a878;
+        border-radius: 12px;
+        padding: 16px 18px;
+      }
+      .lang-label {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        background: #493729;
+        color: #fff8e7;
+      }
+      .lang-label.en {
+        background: var(--forest);
+      }
+      h3 {
+        margin: 10px 0 6px;
+        font-size: 15px;
+        color: #8c3333;
+      }
+      p, li {
+        font-size: 14px;
+        margin: 6px 0;
+      }
+      ul, ol {
+        padding-left: 20px;
+        margin: 8px 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        font-size: 13px;
+        background: rgba(255, 250, 238, 0.65);
+      }
+      th, td {
+        border: 1px solid #bfa374;
+        padding: 9px 12px;
+        text-align: left;
+      }
+      th {
+        background: #dfd0ae;
+        color: #2c2017;
+      }
+      code {
+        background: rgba(73, 55, 41, 0.12);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: Consolas, Monaco, monospace;
+        font-size: 12.5px;
+      }
+      pre {
+        background: #261e18;
+        color: #f5e7c6;
+        padding: 14px 16px;
+        border-radius: 10px;
+        overflow-x: auto;
+        font-size: 13px;
+      }
+      pre code {
+        background: transparent;
+        padding: 0;
+        color: inherit;
+      }
+      @media (max-width: 640px) {
+        .doc-sheet {
+          padding: 20px 16px;
+        }
+        h1 {
+          font-size: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="brand">
+          📜 Campus Chronicles｜<span>尼龙纪事 · 双语项目说明 (Bilingual README)</span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="./">🧭 进入互动网站 · Launch Web App</a>
+          <a
+            class="btn btn-secondary"
+            href="https://github.com/florentinoariza23/campus-chronicles"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub Repository
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- UNIFIED COMPETITION ATTRIBUTION AT VERY BEGINNING -->
+      <section class="attribution-card" aria-label="Competition Attribution">
+        <div class="attr-badge">Official Entry Attribution · 大赛统一署名</div>
+        <div class="attr-grid">
+          <div class="attr-box">
+            <div class="attr-title">2026 AI Vibe Coding 大赛</div>
+            <div class="attr-line">
+              主办单位｜香港中文大学（深圳）人文社科学院跨文化交流学科部
+            </div>
+          </div>
+          <div class="attr-box">
+            <div class="attr-title">2026 AI Vibe Coding Competition</div>
+            <div class="attr-line">Presented by the Division of Intercultural Communication</div>
+            <div class="attr-line">School of Humanities and Social Science</div>
+            <div class="attr-line">The Chinese University of Hong Kong, Shenzhen</div>
+          </div>
+        </div>
+      </section>
+
+      <article class="doc-sheet">
+        <h1>Campus Chronicles｜尼龙纪事</h1>
+        <div class="tagline">
+          “Every Place Has a Story. Every Explorer Leaves a Mark.” · 每个地点都有故事，每位探索者皆留印记
+        </div>
+
+        <div class="meta-pills">
+          <span class="pill">🎯 Target: CUHK-Shenzhen (港中深上·中·下三园)</span>
+          <span class="pill">🌐 Bilingual ZH / EN 无缝切换</span>
+          <span class="pill">⚡ Frontend-Only · Zero API · LocalStorage</span>
+          <span class="pill">🏰 11 Iconic Landmarks · 8 Residential Colleges</span>
+        </div>
+
+        <!-- 01. OVERVIEW & INTERCULTURAL VALUE -->
+        <section class="section">
+          <h2 class="section-title">01. 项目背景与跨文化价值 · Overview & Intercultural Mission</h2>
+          <div class="bilingual-grid">
+            <div class="lang-card">
+              <span class="lang-label">中文说明</span>
+              <p>
+                大学校园不仅是上课与自习的物理场所，更是由书院传统、公共空间与多元文化故事交织而成的独特世界。对于初入<strong>香港中文大学（深圳）</strong>的新生、国际学生及跨书院同学而言，上园、中园与下园仍有许多尚未被发现的角落。
+              </p>
+              <p>
+                <strong>《尼龙纪事 Campus Chronicles》</strong>将真实的港中深校园转译为一张<strong>中世纪奇幻手绘羊皮卷冒险地图</strong>。依托全界面<strong>中英双语一键切换</strong>、<strong>八大书院全人社区</strong>以及<strong>跨文化社交与攻略共建机制</strong>，引导本土与国际学子通过探索（Explore）、体验（Experience）与共建（Contribute）驱散校园迷雾，在互动中打破语言与学科壁垒，共同唤醒鲜活的校园记忆。
+              </p>
+            </div>
+            <div class="lang-card">
+              <span class="lang-label en">English</span>
+              <p>
+                A university campus is far more than classrooms and walkways — it is a living tapestry of collegiate traditions, public spaces, and diverse student stories. Yet for incoming freshmen and international students at <strong>CUHK-Shenzhen</strong>, many corners across Upper, Middle, and Lower Campus remain uncharted.
+              </p>
+              <p>
+                <strong>Campus Chronicles</strong> transforms our real campus into an interactive <strong>medieval fantasy hand-painted parchment map</strong>. With seamless <strong>Chinese/English bilingual switching</strong>, all <strong>Eight Residential Colleges</strong>, and intercultural social & guide-sharing quests, students dispel the fog of war through <em>Explore · Experience · Contribute</em>, bridging cultural and disciplinary boundaries.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02. CORE GAMEPLAY -->
+        <section class="section">
+          <h2 class="section-title">02. 核心玩法与四阶建筑演化 · Core Gameplay & Evolution</h2>
+          <div class="bilingual-grid">
+            <div class="lang-card">
+              <span class="lang-label">中文机制</span>
+              <ul>
+                <li><strong>四阶段建筑独立成长（Stage 0 → Stage 3）</strong>：每座建筑均配备定制 2.5D 等距动态插画——从 <code>Stage 0 迷雾剪影</code> → <code>Stage 1 灰白石雕</code> → <code>Stage 2 暖窗亮灯/炊烟飘旗</code> → <code>Stage 3 全彩盛景（悬浮星盘、60音栓管风琴金音符、花园喷泉）</code>。建筑升级严格由该地标任务驱动，总经验值不直接升级建筑。</li>
+                <li><strong>多元任务体系</strong>：涵盖主线（Main）、每日（Daily）、发现问答（Discover）、专注计时体验（Experience，内置<strong>⚡路演一键快进</strong>）、隐藏线索解谜（Secret）、跨文化与跨书院社交（Social）及本地社区攻略发布（Community）。</li>
+                <li><strong>八大书院集体使命与纪念报告卡</strong>：支持选择逸夫、学勤、思廷、祥波、道扬、厚含、永平（Duan Family College）及第八书院；个人编年史支持一键生成可打印/保存 PDF 的<strong>《港中深校园探索纪念书》</strong>。</li>
+              </ul>
+            </div>
+            <div class="lang-card">
+              <span class="lang-label en">English Mechanics</span>
+              <ul>
+                <li><strong>4-Stage Independent Building Evolution (Stage 0 → 3)</strong>: Every landmark features bespoke 2.5D isometric SVG art evolving from <code>Stage 0 Mist Silhouette</code> → <code>Stage 1 Carved Stone</code> → <code>Stage 2 Warm Lit Windows & Banners</code> → <code>Stage 3 Flourishing Wonders</code>. Upgrades depend strictly on location-specific quests rather than player total EXP.</li>
+                <li><strong>Rich Quest Categories</strong>: Includes Main, Daily, Discover (campus trivia riddles), Experience (focus timer with <strong>⚡ Demo Fast-Forward</strong>), Secret riddles, Intercultural Social quests, and local Community guide submissions.</li>
+                <li><strong>8-College Guild Hall & Shareable Chronicle</strong>: Pledge to any of CUHK-SZ’s 8 colleges (including Duan Family College / 永平书院 & 8th College) and generate a printable <strong>CUHK-SZ Explorer’s Commemorative Scroll</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03. CAMPUS LANDMARKS -->
+        <section class="section">
+          <h2 class="section-title">03. 港中深上·中·下三园地标映射 · 11 CUHK-SZ Landmarks</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>园区 Zone</th>
+                <th>奇幻地标名 Fantasy Name</th>
+                <th>真实校园原型 Real CUHK-SZ Landmark</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>下园 Lower</td>
+                <td>万卷藏书圣塔 · The Grand Library</td>
+                <td>大学图书馆（大图）</td>
+              </tr>
+              <tr>
+                <td>中园 Middle</td>
+                <td>圣咏交响音乐圣殿 · Symphony Conservatory</td>
+                <td>音乐学院新园区（演艺楼/赏乐楼/60音栓管风琴/育人楼食堂）与第八书院</td>
+              </tr>
+              <tr>
+                <td>中园 Middle</td>
+                <td>神仙湖碧波灵境 · Fairy Lake Sanctuary</td>
+                <td>神仙湖生态水系与木栈道</td>
+              </tr>
+              <tr>
+                <td>上园 Upper</td>
+                <td>上园书院群盟约城堡 · Upper Collegiate Citadel</td>
+                <td>学勤、思廷、祥波、道扬、厚含、永平书院（Duan Family College）</td>
+              </tr>
+              <tr>
+                <td>上园 Upper</td>
+                <td>上园山脊暮光观景台 · Twilight Ridge Observatory</td>
+                <td>上下园山坡绿道长阶与免费校园穿梭巴士（Shuttle Bus）观景线</td>
+              </tr>
+              <tr>
+                <td>下园 Lower</td>
+                <td>百万大道荣耀圣殿 · Central Axis Citadel</td>
+                <td>百万大道与综合行政楼广场</td>
+              </tr>
+              <tr>
+                <td>下园 Lower</td>
+                <td>四重学术风雨回廊 · TA–TD Arcane Cloisters</td>
+                <td>TA–TD 教学楼二层及多层空中风雨连廊</td>
+              </tr>
+              <tr>
+                <td>下园 Lower</td>
+                <td>潘多拉与逸夫烟火集市 · Pandora & Shaw Tavern</td>
+                <td>学生活动中心潘多拉美食广场 & 下园唯一书院「逸夫书院」生活圈</td>
+              </tr>
+              <tr>
+                <td>下园 Lower</td>
+                <td>礼文高桌庆典大厅 · Liwen Ceremonial Hall</td>
+                <td>礼文堂、大会堂与国际会议中心（高桌晚宴场地）</td>
+              </tr>
+              <tr>
+                <td>下园 Lower</td>
+                <td>苍穹骑士竞技场 · Knights’ Grand Arena</td>
+                <td>下园室内综合体育馆与运动场</td>
+              </tr>
+              <tr>
+                <td>下园/二期</td>
+                <td>诚道涂辉龙与钟塔求索院 · Chengdao & Bell Spire</td>
+                <td>诚道楼、涂辉龙楼及二期校园标志性「钟塔广场」科研群</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- 04. TECH ARCHITECTURE & DEMO GUIDE -->
+        <section class="section">
+          <h2 class="section-title">04. 技术架构与本地运行 · Tech Stack & Quick Start</h2>
+          <div class="bilingual-grid">
+            <div class="lang-card">
+              <span class="lang-label">技术特点 · Zero-API</span>
+              <p>
+                采用 <code>React 18 + TypeScript + Vite + Tailwind CSS + Framer Motion + Lucide</code> 构建。<strong>零后端依赖、零付费或大模型 API 调用、零隐私收集</strong>；所有进度统一通过带版本迁移保护的 <code>LocalStorage</code> 服务管理，支持断网运行、JSON 存档导入导出及三档比赛路演预设存档切换（点击顶栏<strong>「路演台 / Demo」</strong>体验）。
+              </p>
+            </div>
+            <div class="lang-card">
+              <span class="lang-label en">Run Locally</span>
+              <pre><code>git clone https://github.com/florentinoariza23/campus-chronicles.git
+cd campus-chronicles
+npm install
+npm run dev</code></pre>
+            </div>
+          </div>
+        </section>
+      </article>
+    </main>
+  </body>
+</html>
